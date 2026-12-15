@@ -29,7 +29,7 @@ body:
     id: description
     attributes:
       label: What happened?
-      description: A clear description of the bug, and what you expected instead
+      description: A clear description of the bug, what you expected to happen, and what happened instead
     validations:
       required: true
 
@@ -37,7 +37,7 @@ body:
     id: reproduce
     attributes:
       label: Steps to reproduce
-      description: The exact command and flags you ran, in order
+      description: The exact commands and flags you ran, in order
       placeholder: |
         1. Run `paypal init --some-flag`
         2. ...
@@ -45,20 +45,43 @@ body:
     validations:
       required: true
 
-  - type: input
+  - type: textarea
     id: version
     attributes:
-      label: CLI version
-      description: Output of `paypal version`
+      label: CLI environment
+      description: |
+        The complete output of `paypal version` or `paypal version --output json`. It includes the CLI version, Node version, OS family and architecture.
+        If the CLI won't start, leave this empty and say so in the next field.
     validations:
       required: false
 
   - type: input
     id: environment
     attributes:
-      label: Operating system and install channel
-      placeholder: "e.g., macOS 15, installed with Homebrew"
+      label: Operating system version and install channel
+      placeholder: "e.g., macOS 15.2, installed with Homebrew"
       description: The install channel is npm, Homebrew or managed
+    validations:
+      required: false
+
+  - type: input
+    id: failure-time
+    attributes:
+      label: Approximate time of the failure
+      description: Date, time and timezone
+      placeholder: "e.g., 2026-12-15 14:30 PST"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often does it happen?
+      options:
+        - Every time
+        - Sometimes
+        - Happened once
+        - Not sure
     validations:
       required: false
 
@@ -67,7 +90,9 @@ body:
     attributes:
       label: Additional context
       description: |
-        Error output from running the command again with `--verbose` or `--output json`, logs or screenshots.
+        The complete error output. Run the command again with `--verbose --no-color` or with `--output json` (`webhook listen` uses `--output ndjson` instead). Use one or the other: combining them doesn't add stack traces. Screenshots can go here too.
+
+        If the failure came from a PayPal API call, include the PayPal Debug ID or request ID, but only if it's already in the API response or your logs.
 
         **Before pasting, remove client secrets, access tokens and the query string of any webhook URL.**
     validations:
