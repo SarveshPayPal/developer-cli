@@ -1,23 +1,27 @@
 name: Bug Report - PayPal Developer CLI
 description: Report a bug or unexpected behavior with the PayPal Developer CLI
-labels: ["bug"]
+labels: ["bug", "needs-triage"]
 body:
   - type: markdown
     attributes:
       value: |
         Thanks for reporting a bug with the PayPal Developer CLI! Please fill out the sections below.
-        Do not include client secrets or access tokens in this issue.
 
   - type: dropdown
     id: area
     attributes:
       label: Which part of the CLI is this bug related to?
       options:
-        - paypal init (scaffolding)
-        - Webhook handler or webhook inbox in a scaffolded project
-        - Webhook event templates
-        - Updating the CLI
-        - Other (please specify in additional context)
+        - init
+        - webhook
+        - events
+        - project
+        - dev
+        - skill
+        - update / version
+        - Install / setup
+        - Other
+        - Not specific to one command
     validations:
       required: true
 
@@ -33,9 +37,9 @@ body:
     id: reproduce
     attributes:
       label: Steps to reproduce
-      description: The exact commands you ran, in order
+      description: The exact command and flags you ran, in order
       placeholder: |
-        1. Run `paypal init`
+        1. Run `paypal init --some-flag`
         2. ...
         3. See error
     validations:
@@ -45,15 +49,16 @@ body:
     id: version
     attributes:
       label: CLI version
-      description: Output of `paypal --version`
+      description: Output of `paypal version`
     validations:
       required: false
 
   - type: input
     id: environment
     attributes:
-      label: Operating system and Node.js version
-      placeholder: "e.g., macOS 15, Node.js 22.3.0"
+      label: Operating system and install channel
+      placeholder: "e.g., macOS 15, installed with Homebrew"
+      description: The install channel is npm, Homebrew or managed
     validations:
       required: false
 
@@ -61,6 +66,9 @@ body:
     id: additional
     attributes:
       label: Additional context
-      description: Error output, logs or screenshots (remove any secrets first)
+      description: |
+        Error output from running the command again with `--verbose` or `--output json`, logs or screenshots.
+
+        **Before pasting, remove client secrets, access tokens and the query string of any webhook URL.**
     validations:
       required: false
